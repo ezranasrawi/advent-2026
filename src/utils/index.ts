@@ -26,3 +26,4 @@ export const DIRECTIONS_8 = [
 ] as const;
 
 export * from "./input.ts";
+export * from "./counter.ts";
