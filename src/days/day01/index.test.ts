@@ -1,28 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { readExample } from "../../utils/index.ts";
 import { part1, part2 } from "./index.ts";
 
-const example = `57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76
-`.trim();
+const example = readExample(1);
 
 describe("day 1", () => {
   it("part 1", () => {
