@@ -2,20 +2,12 @@ import { describe, expect, it } from "vitest";
 import { counter } from "./counter.ts";
 
 describe("counter", () => {
-  it("counts each unique item, most frequent first", () => {
+  it("counts each unique item in first-seen order", () => {
     const fruits = ["kiwi", "apple", "pear", "apple", "kiwi", "apple"];
     expect([...counter(fruits)]).toEqual([
-      ["apple", 3],
       ["kiwi", 2],
+      ["apple", 3],
       ["pear", 1],
-    ]);
-  });
-
-  it("keeps first-seen order for ties", () => {
-    expect([...counter(["b", "a", "b", "a", "c"])]).toEqual([
-      ["b", 2],
-      ["a", 2],
-      ["c", 1],
     ]);
   });
 

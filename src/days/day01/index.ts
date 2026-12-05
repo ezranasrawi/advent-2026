@@ -1,17 +1,17 @@
 import { counter, lines, product } from "../../utils/index.ts";
 
-export const part1 = (input: string) => {
+const mostCommonIds = (input: string): number[] => {
   const rows = lines(input);
+  const ids = rows.map(Number);
+  const countedIds = [...counter(ids)];
+  const sortedByCount = countedIds.sort(([, a], [, b]) => b - a);
 
-  const countedRows = [...counter(rows)];
+  return sortedByCount.map(([id]) => id);
+};
 
-  const top3Counts = countedRows
-    .sort(([, a], [, b]) => Number(b) - Number(a))
-    .slice(0, 3)
-    .map(([value]) => value)
-    .map(Number);
-
-  return product(top3Counts);
+export const part1 = (input: string) => {
+  const top3Ids = mostCommonIds(input).slice(0, 3);
+  return product(top3Ids);
 };
 
 export const part2 = (input: string) => {
