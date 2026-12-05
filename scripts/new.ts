@@ -18,13 +18,13 @@ export const part2 = (input: string) => {
 };
 `;
 
-const testTemplate = `import { describe, expect, it } from "vitest";
+const testTemplate = (day: number) => `import { describe, expect, it } from "vitest";
 import { readExample } from "../../utils/index.ts";
 import { part1, part2 } from "./index.ts";
 
-const example = readExample(DAY);
+const example = readExample(${day});
 
-describe("day DAY", () => {
+describe("day ${day}", () => {
   it("part 1", () => {
     expect(part1(example)).toBe(0);
   });
@@ -68,7 +68,7 @@ const dir = dayDir(day);
 mkdirSync(dir, { recursive: true });
 
 writeIfMissing(join(dir, "index.ts"), solutionTemplate);
-writeIfMissing(join(dir, "index.test.ts"), testTemplate.replaceAll("DAY", String(day)));
+writeIfMissing(join(dir, "index.test.ts"), testTemplate(day));
 
 mkdirSync(inputsDir, { recursive: true });
 writeIfMissing(exampleFile(day), "");

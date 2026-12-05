@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { readExample } from "../../utils/index.ts";
 import { part1, part2 } from "./index.ts";
 
-const example = `
-`.trim();
+const example = readExample(2);
 
 describe("day 2", () => {
   it("part 1", () => {
