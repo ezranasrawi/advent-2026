@@ -1,14 +1,21 @@
 export const lines = (input: string): string[] => input.trimEnd().split("\n");
 
-export const paragraphs = (input: string): string[] => input.trimEnd().split("\n\n");
+export const singleLine = (input: string): string => input.trim();
 
-export const ints = (text: string): number[] => (text.match(/-?\d+/g) ?? []).map(Number);
+export const paragraphs = (input: string): string[] =>
+  input.trimEnd().split("\n\n");
 
-export const grid = (input: string): string[][] => lines(input).map((line) => [...line]);
+export const ints = (text: string): number[] =>
+  (text.match(/-?\d+/g) ?? []).map(Number);
 
-export const sum = (values: number[]): number => values.reduce((total, value) => total + value, 0);
+export const grid = (input: string): string[][] =>
+  lines(input).map((line) => [...line]);
 
-export const product = (values: number[]): number => values.reduce((total, value) => total * value, 1);
+export const sum = (values: number[]): number =>
+  values.reduce((total, value) => total + value, 0);
+
+export const product = (values: number[]): number =>
+  values.reduce((total, value) => total * value, 1);
 
 export const DIRECTIONS_4 = [
   [0, 1],
