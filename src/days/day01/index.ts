@@ -15,6 +15,6 @@ export const part1 = (input: string) => {
 };
 
 export const part2 = (input: string) => {
-  const rows = lines(input);
-  return rows.length;
+  const bot3Ids = mostCommonIds(input).slice(-3);
+  return product(bot3Ids);
 };

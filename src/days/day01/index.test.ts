@@ -30,6 +30,6 @@ describe("day 1", () => {
   });
 
   it.skip("part 2", () => {
-    expect(part2(example)).toBe(0);
+    expect(part2(example)).toBe(193050);
   });
 });
