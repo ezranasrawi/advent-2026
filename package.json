@@ -1,0 +1,24 @@
+{
+  "name": "advent-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "day": "tsx scripts/run.ts",
+    "new": "tsx scripts/new.ts",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.0.7",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
