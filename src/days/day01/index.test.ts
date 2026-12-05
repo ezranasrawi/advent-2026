@@ -26,7 +26,7 @@ const example = `57
 
 describe("day 1", () => {
   it("part 1", () => {
-    expect(part1(example)).toBe(0);
+    expect(part1(example)).toBe(186276);
   });
 
   it.skip("part 2", () => {
