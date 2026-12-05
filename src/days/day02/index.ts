@@ -1,6 +1,6 @@
 import { lines, singleLine } from "../../utils/index.ts";
 
-const waypoints: Record<string, number> = {
+const colorPosition: Record<string, number> = {
   r: 0,
   o: 1,
   y: 2,
@@ -9,24 +9,26 @@ const waypoints: Record<string, number> = {
   v: 5,
 };
 
+const COLOR_COUNT = 6;
+const START = colorPosition.r;
+
+const distanceBetween = (from: number, to: number): number => {
+  const distance = to - from;
+  return distance <= 0 ? distance + COLOR_COUNT : distance;
+};
+
 export const part1 = (input: string) => {
   const program = singleLine(input);
 
   let total = 0;
-  let previous = 0;
-  let next = 0;
-  for (const char of program) {
-    next = waypoints[char];
+  let current = START;
 
-    let distance = next - previous;
-
-    if (distance <= 0) {
-      distance += 6;
-    }
-    total += distance;
-
-    previous = next;
+  for (const color of program) {
+    const next = colorPosition[color];
+    total += distanceBetween(current, next);
+    current = next;
   }
+
   return total;
 };
 
