@@ -12,7 +12,10 @@ describe("day 2", () => {
     expect(part1("vvvvvv")).toBe(35);
   });
 
-  it.skip("part 2", () => {
-    expect(part2(example)).toBe(0);
+  it("part 2", () => {
+    expect(part2("rybryb")).toBe(32);
+    expect(part2("vrvbvg")).toBe(33);
+    expect(part2("groovyyoyo")).toBe(55);
+    expect(part2("roygbvroygbvroygbv")).toBe(103);
   });
 });
