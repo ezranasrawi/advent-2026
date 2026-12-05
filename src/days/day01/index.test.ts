@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { part1, part2 } from "./index.ts";
+
+const example = `57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
+`.trim();
+
+describe("day 1", () => {
+  it("part 1", () => {
+    expect(part1(example)).toBe(0);
+  });
+
+  it.skip("part 2", () => {
+    expect(part2(example)).toBe(0);
+  });
+});
