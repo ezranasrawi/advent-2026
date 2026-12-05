@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { exampleFile } from "../src/utils/input.ts";
 import { YEAR, dayDir, inputPath as inputPathFor, inputsDir, parseDay } from "./paths.ts";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -18,10 +19,10 @@ export const part2 = (input: string) => {
 `;
 
 const testTemplate = `import { describe, expect, it } from "vitest";
+import { readExample } from "../../utils/index.ts";
 import { part1, part2 } from "./index.ts";
 
-const example = \`
-\`.trim();
+const example = readExample(DAY);
 
 describe("day DAY", () => {
   it("part 1", () => {
@@ -67,9 +68,10 @@ const dir = dayDir(day);
 mkdirSync(dir, { recursive: true });
 
 writeIfMissing(join(dir, "index.ts"), solutionTemplate);
-writeIfMissing(join(dir, "index.test.ts"), testTemplate.replace("DAY", String(day)));
+writeIfMissing(join(dir, "index.test.ts"), testTemplate.replaceAll("DAY", String(day)));
 
 mkdirSync(inputsDir, { recursive: true });
+writeIfMissing(exampleFile(day), "");
 const inputPath = inputPathFor(day);
 if (!existsSync(inputPath)) {
   const input = await fetchInput(day);
