@@ -24,3 +24,5 @@ export const DIRECTIONS_8 = [
   [-1, 1],
   [-1, -1],
 ] as const;
+
+export * from "./input.ts";
