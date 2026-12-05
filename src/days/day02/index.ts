@@ -51,13 +51,13 @@ export const part2 = (input: string) => {
   const remaining = counter(singleLine(input));
 
   let total = 0;
-  let current = START;
+  let currentColor = "r";
 
   while (remaining.size > 0) {
-    const color = findBestOption(current, remaining);
-    const next = colorPosition[color];
-    total += distanceBetween(current, next);
-    current = next;
+    const current = colorPosition[currentColor];
+    const color = remaining.has(currentColor) ? currentColor : findBestOption(current, remaining);
+    total += distanceBetween(current, colorPosition[color]);
+    currentColor = color;
 
     const left = remaining.get(color)! - 1;
     if (left === 0) {
